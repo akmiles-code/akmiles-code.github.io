@@ -3,7 +3,8 @@
 Professional / research landing page for **Ashley K. Miles** — a hub linking to tools,
 presentation reference sets, CV, consulting information, ORCID, Scholar, and LinkedIn.
 
-Live at <https://akmiles-code.github.io/>
+Live at <https://ashleykmiles.com>  
+(the old `akmiles-code.github.io` address redirects here automatically, so QR codes printed before the move still work)
 
 ---
 
@@ -57,17 +58,24 @@ MDRF details and uncomment it.
 Everything visual lives in `assets/style.css`, in the `:root` block at the top.
 The dark-mode palette is right below it — if you change a brand color, change it in both.
 
-### Add a custom domain
+### The custom domain
 
-1. Buy a domain (e.g. `ashleykmiles.com`).
-2. Create a file called `CNAME` in this repo containing only the bare domain, no protocol:
-   `ashleykmiles.com`
-3. At your registrar, add four `A` records pointing at `185.199.108.153`,
-   `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` record for
-   `www` pointing at `akmiles-code.github.io`.
-4. In repo Settings → Pages, set the custom domain and tick **Enforce HTTPS**.
-5. Update the `og:url`, `og:image`, and `canonical` URLs in each page's `<head>` to the
-   new domain, and update the `README` link above.
+The site is served from **ashleykmiles.com**. Two things make that work and both live in
+this repo or in DNS — don't delete either:
+
+- `CNAME` in the repo root contains the bare domain `ashleykmiles.com`. GitHub reads this
+  file on every deploy. If it disappears, the custom domain switches off.
+- DNS at the registrar: four `A` records for the apex pointing at `185.199.108.153`,
+  `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www`
+  pointing at `akmiles-code.github.io`.
+
+In repo Settings → Pages, the custom domain field should read `ashleykmiles.com` with
+**Enforce HTTPS** ticked. HTTPS may take up to 24 hours to become available after the DNS
+records first resolve — that's GitHub provisioning a certificate, not an error.
+
+All absolute URLs in the page `<head>` blocks (`canonical`, `og:url`, `og:image`) point at
+`https://ashleykmiles.com`. If the domain ever changes, those need updating too, along with
+the domain baked into `assets/og.png`.
 
 ---
 
