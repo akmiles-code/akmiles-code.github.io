@@ -162,6 +162,7 @@ a.card:active{transform:translateY(0)}
 
 /* two-column service list */
 .svc{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-top:14px}
+.svc.two{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
 .svc .box{border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--bg)}
 .svc .box h3{margin-top:0; font-size:14.5px; color:var(--teal-d)}
 .svc .box p{font-size:13.5px; color:var(--mut); margin-top:7px}
