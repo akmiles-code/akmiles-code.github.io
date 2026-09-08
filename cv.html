@@ -73,24 +73,80 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       ADD A FUNDING & AWARDS SECTION HERE — this is the most
-       valuable thing missing from the CV. Uncomment and fill in
-       the F31 and MDRF details (title, award number, period, amount
-       or "individual predoctoral fellowship"), then delete this note.
-
-  <h2 class="section-label">Funding &amp; Awards</h2>
+  <h2 class="section-label">Funding</h2>
+  <!-- Check the program's exact official name before this goes out — I have it as
+       "Multidisciplinary Dental Research Fund." If SDM calls it something else,
+       fix it here. Drop the dollar figure if you'd rather not list it. -->
   <section class="panel" style="padding-top:8px">
     <div class="entry">
-      <div class="eh"><div class="et">NIH/NIDCR F31 Predoctoral Individual National Research Service Award</div><div class="ed">YEAR – YEAR</div></div>
-      <div class="eo">Award number · "Project title"</div>
-    </div>
-    <div class="entry">
-      <div class="eh"><div class="et">University at Buffalo Multidisciplinary Dental Research Fellowship (MDRF)</div><div class="ed">YEAR – YEAR</div></div>
-      <div class="eo">"Project title"</div>
+      <div class="eh"><div class="et">Multidisciplinary Dental Research Fund (MDRF) Award</div><div class="ed">2026</div></div>
+      <div class="eo">School of Dental Medicine, University at Buffalo · Principal investigator · $5,000</div>
+      <ul><li>“Characterization of novel secreted natural products in the keystone pathogen <i>Porphyromonas gingivalis</i>” — mass-spectrometry identification of secreted molecules from size-fractionated culture supernatants across a panel of genetically distinct <i>P. gingivalis</i> strains.</li></ul>
     </div>
   </section>
-  ============================================================ -->
+
+  <h2 class="section-label">Technical skills</h2>
+  <section class="panel" style="padding-top:18px">
+    <h3 style="margin-top:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)">Computational</h3>
+    <div class="skills">
+      <div class="sk">Languages &amp; tooling</div>
+      <div class="sv">Python, R, Bash, Git/GitHub; MATLAB (working knowledge)</div>
+
+      <div class="sk">High-performance computing</div>
+      <div class="sv">SLURM job submission and array jobs on the UB Center for Computational Research cluster; batch pipeline design for genome-scale analysis</div>
+
+      <div class="sk">Comparative &amp; pan-genomics</div>
+      <div class="sv">Prokka, Panaroo, cblaster, BLAST+; gene presence/absence analysis across strain panels</div>
+
+      <div class="sk">Mobile genetic elements</div>
+      <div class="sv">Prophage and integrative conjugative element identification and manual curation (ICEfinder); anti-phage defense system detection (DefenseFinder); host–element association</div>
+
+      <div class="sk">Biosynthetic gene clusters</div>
+      <div class="sv">RODEO; RiPP precursor and tailoring-enzyme identification, cluster architecture comparison, and family assignment</div>
+
+      <div class="sk">Regulatory sequence analysis</div>
+      <div class="sv">MEME Suite / FIMO promoter motif discovery, scanning, and filtering</div>
+
+      <div class="sk">Protein structure</div>
+      <div class="sv">ColabFold / AlphaFold2 structure prediction; interpretation of pLDDT and predicted aligned error</div>
+
+      <div class="sk">Protein language models &amp; ML</div>
+      <div class="sv">ProtT5 embeddings via HuggingFace Transformers; UMAP projection and clustering; leakage-controlled benchmark design for function prediction</div>
+
+      <div class="sk">Data analysis &amp; visualization</div>
+      <div class="sv">pandas, matplotlib, Plotly; publication figures and self-contained interactive browser tools</div>
+
+      <div class="sk">Sequence data management</div>
+      <div class="sv">Geneious, SequenceServer, HOMD; reproducible reference database construction for metaproteomic search</div>
+    </div>
+
+    <h3 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)">Laboratory</h3>
+    <div class="skills">
+      <div class="sk">Anaerobic microbiology</div>
+      <div class="sv">Routine anaerobic culture of <i>Porphyromonas gingivalis</i> and other oral taxa; anaerobic chamber operation and maintenance</div>
+
+      <div class="sk">Nucleic acids</div>
+      <div class="sv">DNA and RNA extraction from pure and mixed samples, cDNA synthesis, PCR, RT-qPCR, Sanger sequencing and alignment</div>
+
+      <div class="sk">Protein &amp; peptide</div>
+      <div class="sv">Protease inhibition assays (cathepsin S, chymotrypsin); solid-phase extraction; size-based fractionation of culture supernatant for mass spectrometry</div>
+
+      <div class="sk">Genetic manipulation</div>
+      <div class="sv">Knockout construct design for <i>P. gingivalis</i> precursor loci</div>
+
+      <div class="sk">Animal models</div>
+      <div class="sv">IACUC-approved ligature-induced periodontitis mouse model; microCT acquisition and AnalyzePro analysis</div>
+
+      <div class="sk">Culturomics</div>
+      <div class="sv">Isolation and identification of clinical oral microbiome isolates; isolate database development</div>
+    </div>
+
+    <h3 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)">Clinical research &amp; regulatory</h3>
+    <div class="skills">
+      <div class="sk">Trial operations</div>
+      <div class="sv">Phase I–III coordination; protocol, SOP, and informed-consent development; IND submissions; regulatory and sponsor communications; randomization; adverse event documentation; source-document quality control; biorepository study coordination</div>
+    </div>
+  </section>
 
   <h2 class="section-label">Research experience</h2>
   <section class="panel" style="padding-top:8px">
@@ -177,11 +233,34 @@
     </p>
   </section>
 
+  <h2 class="section-label">Software</h2>
+  <!-- Add MobiDARK here once it's public — "MobiDARK: a leakage-controlled benchmark
+       for protein function prediction on mobile genetic element and phage proteins
+       (in preparation)". Once each tool has a Zenodo DOI, put it after the title. -->
+  <section class="panel" style="padding-top:16px">
+    <p class="cite">
+      <b>Miles AK.</b> <b>Graspetide Crosslink Explorer.</b> Interactive browser tool for
+      comparing crosslink topologies across characterized graspetide families.
+      <a href="https://akmiles-code.github.io/explorer.html">akmiles-code.github.io/explorer.html</a>
+    </p>
+    <p class="cite">
+      <b>Miles AK.</b> <b>3D Graspetide Precursor UMAP.</b> Interactive projection of ProtT5
+      protein language-model embeddings for graspetide precursors, colorable by biosynthetic
+      branch, taxonomy, and oral/non-oral origin.
+      <a href="https://akmiles-code.github.io/umap3d.html">akmiles-code.github.io/umap3d.html</a>
+    </p>
+    <p class="cite">
+      Handelmann C, <b>Miles AK</b>, et al. <b>maniFasta.</b> Reproducible construction of
+      comprehensive reference databases for metaproteomics; contributor.
+      <a href="https://doi.org/10.64898/2026.08.08.739415" target="_blank" rel="noopener">doi:10.64898/2026.08.08.739415</a>
+    </p>
+  </section>
+
   <h2 class="section-label">Presentations</h2>
   <section class="panel" style="padding-top:8px">
     <div class="entry">
       <div class="eh"><div class="et">Characterization of widespread graspetide biosynthetic gene clusters in the periodontal pathogen <i>Porphyromonas gingivalis</i></div><div class="ed">2026</div></div>
-      <div class="eo"><b>Miles AK</b>, Matrishin CB, Kauffman KM — presented at UB Student Research Day 2026 and the Gordon Research Conference on Proteases, Inhibitors and Therapeutics (Tuscany, Italy)</div>
+      <div class="eo"><b>Miles AK</b>, Matrishin CB, Kauffman KM — presented at UB Student Research Day 2026; the Microbial Pathogenesis meeting; and the Gordon Research Conference on Proteases, Inhibitors and Therapeutics (Il Ciocco, Tuscany, Italy)</div>
     </div>
     <div class="entry">
       <div class="eh"><div class="et">Strain heterogeneity in subgingival plaque isolates of <i>Fusobacterium nucleatum</i> subspecies <i>animalis</i></div><div class="ed">2024</div></div>

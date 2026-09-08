@@ -183,6 +183,20 @@ a.card:active{transform:translateY(0)}
 .cv .cite a{color:var(--teal-d); text-decoration:none; word-break:break-word}
 .cv .cite a:hover{text-decoration:underline}
 
+/* skills: label column + value column, collapses to stacked on narrow screens */
+.skills{display:grid; grid-template-columns:210px 1fr; gap:9px 22px; margin:12px 0 26px}
+.skills .sk{
+  font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--teal-d);
+  padding-top:2px; line-height:1.45;
+}
+.skills .sv{font-size:14px; color:var(--slate); line-height:1.55}
+.skills + h3{margin-top:6px}
+@media(max-width:620px){
+  .skills{grid-template-columns:1fr; gap:2px 0}
+  .skills .sk{margin-top:12px}
+}
+@media print{ .skills{grid-template-columns:180px 1fr; gap:5px 16px} }
+
 /* ---------- callout ---------- */
 .note{
   border-left:3px solid var(--teal); background:var(--mint-2);
