@@ -38,8 +38,9 @@ body { font-family: var(--font); background: var(--page); color: var(--ink); lin
 .page-wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem 2rem; }
 .top-grid { display: grid; grid-template-columns: 320px 1fr; gap: 1rem; align-items: start; margin-bottom: 1rem; }
 .analysis-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
-@media (max-width: 1000px) { .top-grid { grid-template-columns: 1fr; } .analysis-grid { grid-template-columns: 1fr; } }
+.top-grid > *, .analysis-grid > * { min-width: 0; } /* stops a long sequence map from widening the whole page */
 @media (max-width: 1100px) { .analysis-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1000px) { .top-grid { grid-template-columns: 1fr; } .analysis-grid { grid-template-columns: 1fr; } }
 
 /* ─── Header ─────────────────────────────────────────────────── */
 header {
@@ -126,6 +127,7 @@ textarea#seqInput:focus { border-color: var(--teal2); }
 }
 .topo-item:hover { border-color: var(--teal2); background: var(--pale); }
 .topo-item.active { border-color: var(--teal); border-width: 1.5px; background: var(--pale); }
+.pair-item:focus-visible, .topo-item:focus-visible, .conf-tag .rm:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .topo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .2rem; }
 .topo-name { font-size: .76rem; font-family: var(--mono); font-weight: 500; color: var(--ink); }
 .topo-score { font-size: .76rem; font-weight: 600; color: var(--teal); font-family: var(--mono); }
@@ -169,7 +171,7 @@ textarea#seqInput:focus { border-color: var(--teal2); }
 .confirm-input-row button:hover { background: var(--gold2); }
 .confirmed-tags { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .35rem; }
 .conf-tag { font-size: .72rem; font-family: var(--mono); padding: 2px 7px; background: var(--bg-lys); border: 1px solid var(--gold2); border-radius: 3px; color: var(--gold); display: flex; align-items: center; gap: .3rem; }
-.conf-tag .rm { cursor: pointer; color: var(--coral); font-weight: 700; line-height: 1; }
+.conf-tag .rm { cursor: pointer; color: var(--coral); font-weight: 700; line-height: 1; background: none; border: 0; padding: 0 2px; font-family: inherit; font-size: inherit; }
 
 /* ─── Empty / info states ─────────────────────────────────────── */
 .empty-state { text-align: center; padding: 1.5rem; color: var(--mid); font-size: .8rem; }
@@ -206,9 +208,9 @@ footer strong { color: var(--ink); }
     <h1>Graspetide Crosslink Explorer</h1>
     <p>Heuristic prediction of ω-ester and ω-amide crosslink topology for any graspetide precursor core peptide. Paste a sequence to explore candidate bicyclic and tricyclic scaffolds, predict ETD fragment ladders, and calculate mass shifts.</p>
     <div class="chem-key">
-      <span class="key-item"><span class="key-dot" style="background:#9FE1CB"></span>Ser/Thr — ω-ester donor</span>
-      <span class="key-item"><span class="key-dot" style="background:#FAC775"></span>Lys — ω-amide donor</span>
-      <span class="key-item"><span class="key-dot" style="background:#F5C4B3"></span>Asp/Glu — acceptor (carboxylate)</span>
+      <span class="key-item"><span class="key-dot" style="background:#9FE1CB"></span>Ser/Thr: ω-ester donor</span>
+      <span class="key-item"><span class="key-dot" style="background:#FAC775"></span>Lys: ω-amide donor</span>
+      <span class="key-item"><span class="key-dot" style="background:#F5C4B3"></span>Asp/Glu: acceptor (carboxylate)</span>
       <span class="key-item"><span class="key-dot" style="background:#D3D1C7"></span>other residues</span>
     </div>
   </div>
@@ -223,20 +225,20 @@ footer strong { color: var(--ink); }
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         Sequence input
       </div>
-      <textarea id="seqInput" placeholder="Paste core peptide sequence (one-letter amino acid codes)…" spellcheck="false"></textarea>
+      <textarea id="seqInput" aria-label="Core peptide sequence" placeholder="Paste core peptide sequence (one-letter amino acid codes)…" spellcheck="false"></textarea>
       <div class="preset-btns" id="presetBtns"></div>
 
       <div class="controls-row">
         <div class="ctrl">
-          <label>Min ring <span class="ctrl-val" id="minVal">4</span></label>
+          <label for="minRing">Min ring <span class="ctrl-val" id="minVal">4</span></label>
           <input type="range" id="minRing" min="2" max="8" value="4" step="1" oninput="document.getElementById('minVal').textContent=this.value; rebuild()">
         </div>
         <div class="ctrl">
-          <label>Max ring <span class="ctrl-val" id="maxVal">14</span></label>
+          <label for="maxRing">Max ring <span class="ctrl-val" id="maxVal">14</span></label>
           <input type="range" id="maxRing" min="8" max="20" value="14" step="1" oninput="document.getElementById('maxVal').textContent=this.value; rebuild()">
         </div>
         <div class="ctrl">
-          <label>Max crosslinks</label>
+          <label for="maxXL">Max crosslinks</label>
           <select id="maxXL" onchange="rebuild()" style="font-size:.77rem;padding:.28rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--white)">
             <option value="2" selected>2 (bicyclic)</option>
             <option value="3">3 (tricyclic)</option>
@@ -253,7 +255,7 @@ footer strong { color: var(--ink); }
         <div class="card-title" style="margin-bottom:.3rem;font-size:.72rem">Confirmed crosslinks (fix into topology)</div>
         <div style="font-size:.72rem;color:var(--mid);margin-bottom:.3rem">Enter as DonorPosAcceptorPos e.g. <code style="font-family:var(--mono)">K10E4</code> or <code style="font-family:var(--mono)">S18D22</code></div>
         <div class="confirm-input-row">
-          <input type="text" id="confirmInput" placeholder="e.g. K10E4" onkeydown="if(event.key==='Enter')addConfirmed()">
+          <input type="text" id="confirmInput" aria-label="Confirmed crosslink, for example K10E4" placeholder="e.g. K10E4" onkeydown="if(event.key==='Enter')addConfirmed()">
           <button onclick="addConfirmed()">Confirm</button>
         </div>
         <div class="confirmed-tags" id="confirmedTags"></div>
@@ -263,7 +265,7 @@ footer strong { color: var(--ink); }
     <div class="card">
       <div class="card-title">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        Sequence map — click residue to highlight pairs; click topology to show arcs
+        Sequence map: click residue to highlight pairs; click topology to show arcs
       </div>
       <div class="seq-wrap">
         <svg id="seqSvg" class="seq-svg" height="88"></svg>
@@ -321,7 +323,7 @@ footer strong { color: var(--ink); }
   </div>
 
   <footer>
-    <strong>Chemistry rules:</strong> ω-ester crosslinks form between Ser/Thr (hydroxyl nucleophile) and Asp/Glu (carboxylate electrophile, ATP-grasp activated), loss of H₂O = −18.011 Da each. ω-amide (lactam) crosslinks form between Lys ε-amine and Asp/Glu, also −18.011 Da. Topology constraints: non-crossing (rings may be sequential or nested, not interleaved); each residue used at most once. Scoring is heuristic based on ring size, sequence position, and local context — not a structural prediction. ETD fragment masses are monoisotopic. Cyclic boundary ions appear at the c-ion where both crosslinked residues first appear in the same N-terminal fragment (ring closed = −18.011 Da shift).
+    <strong>Chemistry rules:</strong> ω-ester crosslinks form between Ser/Thr (hydroxyl nucleophile) and Asp/Glu (carboxylate electrophile, ATP-grasp activated), loss of H₂O = −18.011 Da each. ω-amide (lactam) crosslinks form between Lys ε-amine and Asp/Glu, also −18.011 Da. Topology constraints: non-crossing (rings may be sequential or nested, not interleaved); each residue used at most once. Scoring is heuristic based on ring size, sequence position, and local context. It is not a structural prediction. ETD fragment masses are monoisotopic. Cyclic boundary ions appear at the c-ion where both crosslinked residues first appear in the same N-terminal fragment (ring closed = −18.011 Da shift).
   </footer>
 </div>
 
@@ -590,7 +592,7 @@ function renderPairs() {
     const bdClass = p.bondType==='amide' ? 'bd-amide' : 'bd-ester';
     const bdLabel = p.bondType==='amide' ? 'amide' : 'ester';
     const pct = Math.round(p.score/10*100);
-    return `<div class="pair-item${isSel?' active':''}${isConf?' confirmed':''}" onclick="selectPair(${i})">
+    return `<div class="pair-item${isSel?' active':''}${isConf?' confirmed':''}" role="button" tabindex="0" aria-pressed="${isSel?'true':'false'}" onclick="selectPair(${i})">
       <div class="pair-name">${p.daa}${p.d+1}→${p.aaa}${p.a+1}</div>
       <div class="pair-badges">
         <span class="badge ${bdClass}">${bdLabel}</span>
@@ -609,7 +611,7 @@ function renderTopos() {
   if (!state.topologies.length) { el.innerHTML='<div class="empty-state">No topologies found</div>'; document.getElementById('topoNote').textContent=''; return; }
   el.innerHTML = state.topologies.slice(0,50).map((t,i) => {
     const isSel = state.selTopo && state.selTopo.label===t.label;
-    return `<div class="topo-item${isSel?' active':''}" onclick="selectTopo(${i})">
+    return `<div class="topo-item${isSel?' active':''}" role="button" tabindex="0" aria-pressed="${isSel?'true':'false'}" onclick="selectTopo(${i})">
       <div class="topo-header">
         <span class="topo-name">${t.label}</span>
         <span class="topo-score">${t.score}/10</span>
@@ -721,7 +723,7 @@ function removeConfirmed(i) {
 function renderConfirmed() {
   const el = document.getElementById('confirmedTags');
   el.innerHTML = state.confirmed.map((c,i) =>
-    `<span class="conf-tag">${c.daa}${c.d+1}→${c.aaa}${c.a+1} <span class="rm" onclick="removeConfirmed(${i})">×</span></span>`
+    `<span class="conf-tag">${c.daa}${c.d+1}→${c.aaa}${c.a+1} <button type="button" class="rm" aria-label="Remove ${c.daa}${c.d+1} to ${c.aaa}${c.a+1}" onclick="removeConfirmed(${i})">×</button></span>`
   ).join('');
 }
 
@@ -781,6 +783,21 @@ PRESETS.forEach(p => {
 });
 
 document.getElementById('seqInput').addEventListener('input', rebuild);
+
+// Keyboard: Enter or Space selects a pair or topology row, then focus returns to the same row
+['pairsList','topoList'].forEach(id => {
+  const list = document.getElementById(id);
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('.pair-item, .topo-item');
+    if (!row) return;
+    e.preventDefault();
+    const idx = Array.prototype.indexOf.call(list.children, row);
+    row.click();
+    const again = list.children[idx];
+    if (again && again.focus) again.focus();
+  });
+});
 </script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   --on-dark:#F1FAF8; --on-dark-mut:#CBE5E1; --on-dark-accent:#8FEFDD;
   --radius:16px; --radius-lg:24px;
   --shadow:0 8px 22px rgba(13,148,136,.12);
+  --btn-hover:#115E59; /* darker teal so white button text stays readable on hover */
   --maxw:1000px;
   --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -22,16 +23,19 @@
   :root:not([data-theme="light"]){
     --bg:#0B1817; --card:#12211F; --slate:#E6F1EE; --mut:#9DB3AE; --line:#22403C;
     --mint:#123A35; --mint-2:#102D2A; --mint-line:#1E5B53;
-    --teal-d:#5EEAD4; --teal:#2DD4BF;
+    --teal-d:#5EEAD4; --teal:#2DD4BF; --btn-hover:#2DD4BF;
     --shadow:0 8px 22px rgba(0,0,0,.45);
   }
+  /* dark mode: buttons are light teal, so their text goes dark */
+  :root:not([data-theme="light"]) .btn:not(.ghost){color:#06201D}
 }
 :root[data-theme="dark"]{
   --bg:#0B1817; --card:#12211F; --slate:#E6F1EE; --mut:#9DB3AE; --line:#22403C;
   --mint:#123A35; --mint-2:#102D2A; --mint-line:#1E5B53;
-  --teal-d:#5EEAD4; --teal:#2DD4BF;
+  --teal-d:#5EEAD4; --teal:#2DD4BF; --btn-hover:#2DD4BF;
   --shadow:0 8px 22px rgba(0,0,0,.45);
 }
+:root[data-theme="dark"] .btn:not(.ghost){color:#06201D}
 
 *{box-sizing:border-box;margin:0;padding:0}
 img{max-width:100%; height:auto}
@@ -148,15 +152,13 @@ a.card:active{transform:translateY(0)}
   background:var(--mint); color:var(--teal-d); padding:4px 9px; border-radius:999px; margin-bottom:10px;
 }
 .pill.upcoming{background:#FEF3C7; color:#92400E}
-:root[data-theme="dark"] .pill.upcoming, :root:not([data-theme="light"]) .pill.upcoming{}
 .btnrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
 .btn{
   display:inline-flex; align-items:center; gap:8px; text-decoration:none;
   background:var(--teal-d); color:#fff; font-weight:600; font-size:14px;
   padding:11px 18px; border-radius:10px; border:1px solid transparent;
 }
-:root[data-theme="dark"] .btn, :root:not([data-theme="light"]) .btn{color:#06201D}
-.btn:hover{background:var(--teal)}
+.btn:hover{background:var(--btn-hover)}
 .btn.ghost{background:transparent; color:var(--teal-d); border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--teal); background:var(--mint-2)}
 
@@ -166,6 +168,8 @@ a.card:active{transform:translateY(0)}
 .svc .box{border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--bg)}
 .svc .box h3{margin-top:0; font-size:14.5px; color:var(--teal-d)}
 .svc .box p{font-size:13.5px; color:var(--mut); margin-top:7px}
+.panel p a{color:var(--teal-d); font-weight:600; text-decoration:none}
+.panel p a:hover{text-decoration:underline}
 
 /* ---------- CV ---------- */
 .cv{max-width:800px; margin:0 auto}
@@ -204,6 +208,8 @@ a.card:active{transform:translateY(0)}
   padding:14px 16px; border-radius:0 12px 12px 0; font-size:14px; margin-top:16px;
 }
 .note b{color:var(--teal-d)}
+.note a{color:var(--teal-d); font-weight:600; text-decoration:none}
+.note a:hover{text-decoration:underline}
 
 /* ---------- footer ---------- */
 footer{

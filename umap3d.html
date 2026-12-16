@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Graspetide precursors — 3D UMAP (ProtT5)</title>
+<title>Graspetide precursors · 3D UMAP (ProtT5)</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <style>
@@ -12,7 +12,8 @@
   body { font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; margin:0; color:var(--slate); }
   .tabs { display:flex; gap:4px; padding:8px 12px 0; border-bottom:1px solid var(--line); background:#f8fafc; }
   .tabbtn { padding:9px 16px; font-size:15px; cursor:pointer; border:1px solid var(--line);
-    border-bottom:none; background:#eef2f1; border-radius:10px 10px 0 0; color:#475569; font-weight:600; }
+    border-bottom:none; background:#eef2f1; border-radius:10px 10px 0 0; color:#475569; font-weight:600; font-family:inherit; }
+  .tabbtn:focus-visible, .bar input:focus-visible, .bar select:focus-visible, .bar button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
   .tabbtn.active { background:#fff; color:var(--teal); box-shadow:0 -2px 0 var(--teal) inset; }
   #view-explorer, #view-methods { display:none; }
   #view-explorer.show { display:block; }
@@ -36,54 +37,53 @@
 <body>
 <a href="./" style="display:flex;align-items:center;gap:8px;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F766E;text-decoration:none;padding:9px 14px;background:#ECFDF9;border-bottom:1px solid #9FE7DA">&#8592;&nbsp;Ashley K. Miles &middot; all tools &amp; references</a>
 
-<div class="tabs">
-  <div class="tabbtn active" id="tab-explorer" onclick="showTab('explorer')">3D Explorer</div>
-  <div class="tabbtn" id="tab-methods" onclick="showTab('methods')">Methods &amp; Data</div>
+<div class="tabs" role="tablist" aria-label="Page sections">
+  <button type="button" class="tabbtn active" id="tab-explorer" role="tab" aria-selected="true" aria-controls="view-explorer" onclick="showTab('explorer')">3D Explorer</button>
+  <button type="button" class="tabbtn" id="tab-methods" role="tab" aria-selected="false" aria-controls="view-methods" tabindex="-1" onclick="showTab('methods')">Methods &amp; Data</button>
 </div>
 
-<div id="view-explorer" class="show">
+<div id="view-explorer" class="show" role="tabpanel" aria-labelledby="tab-explorer">
   <div class="bar">
-    <label>Color by:</label>
+    <label for="colorSel">Color by:</label>
     <select id="colorSel"></select>
-    <label>ID:</label><input id="idFilter" type="text" placeholder="e.g. 1102849331"/>
-    <label>Genome:</label><input id="genomeFilter" type="text" placeholder="e.g. Porphyromonas"/>
-    <label>Header:</label><input id="headerFilter" type="text" placeholder="e.g. ICE, hypothetical"/>
+    <label for="idFilter">ID:</label><input id="idFilter" type="text" placeholder="e.g. 1102849331"/>
+    <label for="genomeFilter">Genome:</label><input id="genomeFilter" type="text" placeholder="e.g. Porphyromonas"/>
+    <label for="headerFilter">Header:</label><input id="headerFilter" type="text" placeholder="e.g. ICE, hypothetical"/>
     <button id="resetBtn">Reset</button>
     <span id="count" style="margin-left:auto; font-size:14px;"></span>
   </div>
   <div id="plot"></div>
 </div>
 
-<div id="view-methods">
+<div id="view-methods" role="tabpanel" aria-labelledby="tab-methods">
   <div class="methods">
 <h2>What this is</h2>
-<p>An interactive 3-D map of <b>2,174 graspetide precursor peptide sequences</b> — the full curated
+<p>An interactive 3-D map of <b>2,174 graspetide precursor peptide sequences</b>, the full curated
 set reported by Makarova <i>et al.</i> (2022). Each point is one precursor peptide. Points that sit
-close together have similar sequences; the spatial structure is learned, not hand-drawn.</p>
+close together have similar sequences, according to the model.</p>
 
 <h2>How it was built (the short version)</h2>
 <ol>
 <li><b>Sequences in.</b> Start from Makarova's curated final set of 2,174 graspetide precursor peptides
 (their <i>Additional file 10, Table S3</i>) and their 174 precursor families / clusters.</li>
 <li><b>Turn each sequence into numbers (the embedding).</b> Feed every precursor into
-<b>ProtT5</b> — a protein language model (ProtTrans; Elnaggar <i>et al.</i> 2021) trained on hundreds of
+<b>ProtT5</b>, a protein language model (ProtTrans; Elnaggar <i>et al.</i> 2021) trained on hundreds of
 millions of protein sequences. For each peptide it returns a 1024-dimensional vector that captures
-"what kind of protein this is," learned purely from sequence context. Think of it as the model's
-fingerprint of the peptide. We mean-pool over residues to get one vector per precursor.</li>
+"what kind of protein this is," learned purely from sequence context. We mean-pool over residues to get one vector per precursor.</li>
 <li><b>Squash 1024-D down to 3-D (UMAP).</b> 1024 numbers per peptide is impossible to look at, so we
 use <b>UMAP</b> (Uniform Manifold Approximation and Projection; McInnes <i>et al.</i> 2018) to compress
 each vector to just 3 coordinates while keeping near-neighbors near. Those 3 coordinates are the
 UMAP1/UMAP2/UMAP3 axes you're spinning around.</li>
 <li><b>Color the points (the biology overlay).</b> Coordinates come only from sequence; everything in
-the color dropdown is metadata laid on top — <b>Makarova ATP-grasp branch</b>, <b>GTDB taxonomic order</b>,
+the color dropdown is metadata laid on top: <b>Makarova ATP-grasp branch</b>, <b>GTDB taxonomic order</b>,
 <b>oral vs non-oral</b> (HOMD), graspetide family, CDD hit, and crosslink motifs. Branch labels are
 mapped from each precursor's cluster to the ATP-grasp phylogeny branch (Makarova
 <i>Additional file 8, Table S1</i>); taxonomy is assigned via GTDB.</li>
 <li><b>Render.</b> A single self-contained HTML file using Plotly (loaded from a CDN). One scatter trace
-per category, with client-side search and filtering — no server, no install.</li>
+per category, with client-side search and filtering. No server, no install.</li>
 </ol>
 <p style="color:#475569"><b>Stack:</b> Python · ProtT5 / Hugging Face Transformers · umap-learn · pandas · Plotly.
-Happy to share the scripts — find me at the poster.</p>
+I'm happy to share the scripts; <a href="mailto:milesashleyk@gmail.com" style="color:var(--teal);font-weight:600">email me</a>.</p>
 
 <h2>Dataset &amp; provenance</h2>
 <ul>
@@ -99,13 +99,14 @@ precursor-cluster → branch (1:1 in this set).</li>
 <h2>Cross-check with our own data</h2>
 <p>We independently identified graspetide biosynthetic gene clusters carried on
 <b>integrative and conjugative elements (ICEs)</b> in <i>Porphyromonas gingivalis</i>. The precursor
-sequences we found are <b>present in / identical to entries in Makarova's curated precursor set
-(Additional file 10)</b>, and they fall squarely in <b>Branch_5</b> — the Bacteroidota-specific branch
-(in this dataset Branch_5 is 179/209 Bacteroidota, with zero other phyla). The <i>P. gingivalis</i>
-points here (search "gingivalis") sit in that same neighborhood as <i>Chryseobacterium</i>
+sequences we found are <b>identical to entries in Makarova's curated precursor set
+(Additional file 10)</b>, and they fall in <b>Branch_5</b>, the Bacteroidota-specific branch
+(in this dataset, 179 of the 209 Branch_5 precursors come from Bacteroidota; the other 30 have no
+GTDB phylum assigned, and none come from another phylum). The <i>P. gingivalis</i>
+points here (type "Porphyromonas_gingivalis" in the Genome box) sit in that same neighborhood as <i>Chryseobacterium</i>
 (chryseoviridin) precursors.</p>
 <p>The <b>4</b> <i>P. gingivalis</i> points in this plot represent the <b>two types of graspetide
-operons</b> we identified — two precursors each. Use the <b>Header</b> search box to isolate them:
+operons</b> we identified, two precursors each. Use the <b>Header</b> search box to isolate them:
 <b>type1</b> &rarr; the ICE-type-1/2 operon (strains Ando, SJD2; cluster2758), and
 <b>type2</b> &rarr; the type-3-ICE operon (strains JCVI&nbsp;SC001, MP4-504; cluster2680). The poster
 figure shows which is which.</p>
@@ -244,7 +245,7 @@ function render() {
   Plotly.react('plot', traces, layout, {responsive:true, scrollZoom:true});
   plotDiv.on('plotly_legenddoubleclick', () => false);
   document.getElementById('count').textContent = hasMatches
-    ? `Highlighting ${matches.length} match${matches.length===1?'':'es'} — all ${DATA.length} points still shown`
+    ? `Highlighting ${matches.length} match${matches.length===1?'':'es'} (all ${DATA.length} points still shown)`
     : `${DATA.length} points`;
 }
 
@@ -263,8 +264,22 @@ function showTab(which) {
   document.getElementById('view-methods').classList.toggle('show', which==='methods');
   document.getElementById('tab-explorer').classList.toggle('active', which==='explorer');
   document.getElementById('tab-methods').classList.toggle('active', which==='methods');
+  ['explorer','methods'].forEach(t => {
+    const b = document.getElementById('tab-'+t);
+    b.setAttribute('aria-selected', t===which ? 'true' : 'false');
+    b.tabIndex = t===which ? 0 : -1;
+  });
   if (which==='explorer') setTimeout(()=>Plotly.Plots.resize(document.getElementById('plot')), 30);
 }
+
+// Left/Right arrows move between the two tabs
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const next = document.getElementById('tab-explorer').getAttribute('aria-selected')==='true' ? 'methods' : 'explorer';
+  showTab(next);
+  document.getElementById('tab-'+next).focus();
+  e.preventDefault();
+});
 
 document.getElementById('colorSel').addEventListener('change', render);
 document.getElementById('idFilter').addEventListener('input', render);
