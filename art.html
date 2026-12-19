@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science &amp; Art · Ashley K. Miles</title>
+<meta name="description" content="A four-foot ceramic bacteriophage by Ashley K. Miles, and how to ask about commissions or science-art projects.">
+<link rel="canonical" href="https://ashleykmiles.com/art.html">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ashley K. Miles">
+<meta property="og:title" content="Science &amp; Art · Ashley K. Miles">
+<meta property="og:description" content="A four-foot ceramic bacteriophage, and how to ask about commissions or science-art projects.">
+<meta property="og:url" content="https://ashleykmiles.com/art.html">
+<meta property="og:image" content="https://ashleykmiles.com/assets/art/ceramic-phage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./">Ashley K. Miles</a>
+    <a class="nl" href="./">Home</a>
+    <a class="nl" href="references.html">References</a>
+    <a class="nl" href="consulting.html">Collaborations</a>
+    <a class="nl" href="art.html" aria-current="page">Science &amp; Art</a>
+    <a class="nl" href="cv.html">CV</a>
+  </nav>
+
+  <header class="phead">
+    <h1>Science &amp; Art</h1>
+    <p>I make ceramics alongside my research, and sometimes the two meet.</p>
+  </header>
+
+  <main id="main">
+
+  <section class="panel artwork">
+    <figure>
+      <img src="assets/art/ceramic-phage.jpg" alt="Ceramic sculpture of a bacteriophage about four feet tall, with a twenty-sided head on a long tail.">
+    </figure>
+    <div class="artwork-text">
+      <h2>Ceramic bacteriophage</h2>
+      <p class="meta">Ceramic · about 4 ft tall · 2026</p>
+      <p>Bacteriophages are viruses that infect bacteria, and they're part of what I study. This one is a myophage, the kind with a contractile tail.</p>
+      <p>I slab-built the head from 20 clay triangles. That makes an icosahedron, the same twenty-sided shape many phage heads have.</p>
+      <p>In a real myophage, the tail is the part that does the work. Its outer sheath contracts like a spring and pushes an inner tube through the bacterium's cell wall. The DNA packed in the head then travels down that tube into the cell.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Commissions and science-art projects</h2>
+    <p>If you'd like to talk about a commission, a science-art collaboration or an exhibition, send me a note.</p>
+
+    <form class="inquiry" id="inquiry" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-kind">What is this about?</label>
+        <select id="f-kind" name="kind">
+          <option>A commission</option>
+          <option>A science-art collaboration</option>
+          <option>An exhibition or event</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Tell me about your idea</label>
+        <textarea id="f-msg" name="message" rows="6" required></textarea>
+      </div>
+      <div class="field">
+        <label for="f-when">Timeline <span class="opt">(optional)</span></label>
+        <input id="f-when" name="timeline" type="text" placeholder="e.g. for a fall 2027 exhibit">
+      </div>
+      <p class="form-error" id="f-error" role="alert" hidden></p>
+      <div class="btnrow">
+        <button class="btn" type="submit">Write the email →</button>
+      </div>
+      <p class="form-note">This opens your email app with your note filled in, addressed to me. You can also write to <a href="mailto:milesashleyk@gmail.com">milesashleyk@gmail.com</a> directly.</p>
+      <p class="form-note" id="f-sent" role="status" hidden>If your email app didn't open, copy your note and send it to <a href="mailto:milesashleyk@gmail.com">milesashleyk@gmail.com</a>.</p>
+    </form>
+  </section>
+
+  </main>
+
+  <footer>
+    <a href="./">← Back to home</a><br>
+    <a href="mailto:milesashleyk@gmail.com">milesashleyk@gmail.com</a> · Buffalo, NY
+  </footer>
+
+</div>
+
+<script>
+// Static site, so the form builds an email instead of posting to a server.
+document.getElementById('inquiry').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+  var err = document.getElementById('f-error');
+  var missing = [];
+  if (!name) missing.push('your name');
+  if (!email || !f.email.checkValidity()) missing.push('a valid email');
+  if (!msg) missing.push('a few words about your idea');
+  if (missing.length) {
+    err.textContent = 'Please add ' + missing.join(', ') + '.';
+    err.hidden = false;
+    return;
+  }
+  err.hidden = true;
+  var kind = f.kind.value, when = f.timeline.value.trim();
+  var body = msg + '\n\n' +
+             'Name: ' + name + '\n' +
+             'Email: ' + email + '\n' +
+             (when ? 'Timeline: ' + when + '\n' : '');
+  var subject = kind + ' (from ashleykmiles.com)';
+  window.openMail('mailto:milesashleyk@gmail.com' +
+    '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(body));
+  document.getElementById('f-sent').hidden = false;
+});
+window.openMail = function (url) { window.location.href = url; };
+</script>
+</body>
+</html>
