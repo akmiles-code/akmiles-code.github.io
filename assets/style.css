@@ -84,9 +84,9 @@ a:focus-visible, button:focus-visible{
 }
 .hero-photo{float:right; width:38%; max-width:212px; min-width:124px; margin:2px 0 14px 26px}
 .hero-photo img{
-  width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:50% 22%;
-  border-radius:14px;
-  border:2px solid rgba(255,255,255,.30); box-shadow:0 6px 18px rgba(0,0,0,.30); display:block;
+  width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:50% 45%;
+  border-radius:50%;
+  border:4px solid #40A598; box-shadow:0 6px 18px rgba(0,0,0,.30); display:block;
 }
 .eyebrow{font-size:11.5px; letter-spacing:2px; text-transform:uppercase; color:var(--on-dark-accent); font-weight:700; margin-bottom:14px}
 .name{font-family:var(--serif); font-size:30px; font-weight:700; line-height:1.15; color:#fff}
