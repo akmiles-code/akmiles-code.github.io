@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="art-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 
@@ -37,42 +37,45 @@
 
   <main id="main">
 
-  <section class="panel artwork">
-    <figure>
-      <img src="assets/art/ceramic-phage.jpg" width="1200" height="1600" alt="Finished ceramic bacteriophage on a white pedestal: an orange twenty-sided head, a long tail with copper wire whiskers at the neck, and six bent legs.">
+  <section class="story" aria-label="Finished work">
+    <figure class="full" style="--img:url('/assets/art/ceramic-phage.jpg')">
+      <img src="assets/art/ceramic-phage.jpg" width="1200" height="1600" fetchpriority="high" alt="Finished ceramic bacteriophage on a white pedestal: an orange twenty-sided head, a long tail with copper wire whiskers at the neck, and six bent legs.">
     </figure>
-    <div class="artwork-text">
-      <h2>Ceramic bacteriophage</h2>
-      <p class="meta">Glazed ceramic and copper wire · 22 in tall · 2026</p>
-      <p>A myophage, the bacteriophage form with a contractile tail. The icosahedral head is slab-built from 20 triangular faces. The six bent legs represent the long tail fibers that bind the host cell; the copper wire represents the whiskers at the neck.</p>
-      <p>During infection, the tail sheath contracts and drives an inner tube through the bacterial cell envelope. The genome packaged in the head passes through this tube into the cell.</p>
-    </div>
   </section>
 
-  <section class="panel">
-    <h2>Process</h2>
-    <div class="process">
-      <figure>
-        <a href="assets/art/process-1-triangles.jpg"><img src="assets/art/process-1-triangles.jpg" width="900" height="1200" loading="lazy" alt="Grey clay triangles on a yellow board, several already joined into half of the twenty-sided head, with a small orange phage model beside them."></a>
-        <figcaption>Slab-cut faces assembled into the head, beside a reference model.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/art/process-2-joining.jpg"><img src="assets/art/process-2-joining.jpg" width="900" height="1200" loading="lazy" alt="Ashley holding a clay triangle up to the half-built head, which rests on yellow sponges."></a>
-        <figcaption>Joining the faces of the head.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/art/process-3-bisque.jpg"><img src="assets/art/process-3-bisque.jpg" width="900" height="1200" loading="lazy" alt="The unfired tail with six legs and the separate twenty-sided head, pale orange, loaded in an electric kiln."></a>
-        <figcaption>Greenware loaded for the bisque firing.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/art/process-4-glazed.jpg"><img src="assets/art/process-4-glazed.jpg" width="900" height="1200" loading="lazy" alt="Looking down into a kiln at the glossy orange head and tail among bowls and mugs."></a>
-        <figcaption>After the glaze firing.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/art/process-5-assembly.jpg"><img src="assets/art/process-5-assembly.jpg" width="900" height="1200" loading="lazy" alt="Ashley sitting beside the assembled orange phage on a worktable, with shelves of pottery behind her."></a>
-        <figcaption>Final assembly.</figcaption>
-      </figure>
-    </div>
+  <section class="panel artwork-text">
+    <h2>Ceramic bacteriophage</h2>
+    <p class="meta">Glazed ceramic and copper wire · 22 in tall · 2026</p>
+    <p>A myophage, the bacteriophage form with a contractile tail. The icosahedral head is slab-built from 20 triangular faces. The six bent legs represent the long tail fibers that bind the host cell; the copper wire represents the whiskers at the neck.</p>
+    <p>During infection, the tail sheath contracts and drives an inner tube through the bacterial cell envelope. The genome packaged in the head passes through this tube into the cell.</p>
+  </section>
+
+  <h2 class="section-label story-label">Process</h2>
+  <section class="story" aria-label="Process, in order">
+    <figure class="full" style="--img:url('/assets/art/process-1-triangles.jpg')">
+      <img src="assets/art/process-1-triangles.jpg" width="1200" height="1600" loading="lazy" alt="Grey clay triangles on a yellow board, several already joined into a five-sided cap, with a small orange phage model beside them.">
+      <figcaption><span class="step">01</span>Slab-cut faces assembled into the head, beside a reference model.</figcaption>
+    </figure>
+    <figure class="full" style="--img:url('/assets/art/process-2-joining.jpg')">
+      <img src="assets/art/process-2-joining.jpg" width="1200" height="1600" loading="lazy" alt="Ashley holding a clay triangle up to the partly built head, which rests on yellow sponges.">
+      <figcaption><span class="step">02</span>Joining the faces of the head.</figcaption>
+    </figure>
+    <figure class="full" style="--img:url('/assets/art/process-3-slip.jpg')">
+      <img src="assets/art/process-3-slip.jpg" width="1200" height="1600" loading="lazy" alt="Overhead view of Ashley brushing slip onto the edge of a clay triangle, with a finished five-sided cap of the head on the table at left.">
+      <figcaption><span class="step">03</span>Applying slip to join the faces. A finished five-sided cap sits at left.</figcaption>
+    </figure>
+    <figure class="full" style="--img:url('/assets/art/process-4-greenware.jpg')">
+      <img src="assets/art/process-4-greenware.jpg" width="1200" height="1600" loading="lazy" alt="The unfired tail with six legs and the separate twenty-sided head, pale orange, loaded in an electric kiln.">
+      <figcaption><span class="step">04</span>Greenware loaded for the bisque firing.</figcaption>
+    </figure>
+    <figure class="full" style="--img:url('/assets/art/process-5-glazed.jpg')">
+      <img src="assets/art/process-5-glazed.jpg" width="1200" height="1600" loading="lazy" alt="Looking down into a kiln at the glossy orange head and tail among bowls and mugs.">
+      <figcaption><span class="step">05</span>After the glaze firing.</figcaption>
+    </figure>
+    <figure class="full" style="--img:url('/assets/art/process-6-assembly.jpg')">
+      <img src="assets/art/process-6-assembly.jpg" width="1200" height="1600" loading="lazy" alt="Ashley sitting beside the assembled orange phage on a worktable, with shelves of pottery behind her.">
+      <figcaption><span class="step">06</span>Final assembly.</figcaption>
+    </figure>
   </section>
 
   <section class="panel">
