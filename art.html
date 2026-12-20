@@ -82,7 +82,11 @@
     <h2>Inquiries</h2>
     <p>For commissions, science-art collaborations and exhibitions.</p>
 
-    <form class="inquiry" id="inquiry" novalidate>
+    <form class="inquiry" id="inquiry" action="https://formsubmit.co/milesashleyk@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Inquiry via ashleykmiles.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://ashleykmiles.com/art.html?sent=1#inquiry">
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div class="field-row">
         <div class="field">
           <label for="f-name">Name</label>
@@ -95,7 +99,7 @@
       </div>
       <div class="field">
         <label for="f-kind">Inquiry type</label>
-        <select id="f-kind" name="kind">
+        <select id="f-kind" name="inquiry_type">
           <option>Commission</option>
           <option>Science-art collaboration</option>
           <option>Exhibition or event</option>
@@ -111,11 +115,11 @@
         <input id="f-when" name="timeline" type="text" placeholder="e.g., fall 2027">
       </div>
       <p class="form-error" id="f-error" role="alert" hidden></p>
+      <p class="form-ok" id="f-sent" role="status" hidden>Thank you. Your inquiry has been sent.</p>
       <div class="btnrow">
-        <button class="btn" type="submit">Compose email →</button>
+        <button class="btn" type="submit">Send inquiry →</button>
       </div>
-      <p class="form-note">Opens your email application with this message addressed to <a href="mailto:milesashleyk@gmail.com">milesashleyk@gmail.com</a>.</p>
-      <p class="form-note" id="f-sent" role="status" hidden>If no email application opened, please send your message to <a href="mailto:milesashleyk@gmail.com">milesashleyk@gmail.com</a>.</p>
+      <p class="form-note">Sent through FormSubmit, a form-delivery service.</p>
     </form>
   </section>
 
@@ -129,35 +133,64 @@
 </div>
 
 <script>
-// Static site, so the form builds an email instead of posting to a server.
-document.getElementById('inquiry').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+// Sends the inquiry by email through FormSubmit without leaving the page.
+// Without JavaScript the form still posts to FormSubmit and returns here with ?sent=1.
+(function () {
+  var ENDPOINT = 'https://formsubmit.co/ajax/milesashleyk@gmail.com';
+  var f = document.getElementById('inquiry');
   var err = document.getElementById('f-error');
-  var missing = [];
-  if (!name) missing.push('your name');
-  if (!email || !f.email.checkValidity()) missing.push('a valid email address');
-  if (!msg) missing.push('a message');
-  if (missing.length) {
-    var list = missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0];
-    err.textContent = 'Please provide ' + list + '.';
-    err.hidden = false;
-    return;
-  }
-  err.hidden = true;
-  var kind = f.kind.value, when = f.timeline.value.trim();
-  var body = msg + '\n\n' +
-             'Name: ' + name + '\n' +
-             'Email: ' + email + '\n' +
-             (when ? 'Timeline: ' + when + '\n' : '');
-  var subject = kind + ' inquiry via ashleykmiles.com';
-  window.openMail('mailto:milesashleyk@gmail.com' +
-    '?subject=' + encodeURIComponent(subject) +
-    '&body=' + encodeURIComponent(body));
-  document.getElementById('f-sent').hidden = false;
-});
-window.openMail = function (url) { window.location.href = url; };
+  var ok = document.getElementById('f-sent');
+  var btn = f.querySelector('button[type="submit"]');
+  function el(id) { return document.getElementById(id); }
+  var FALLBACK = 'Your inquiry could not be sent. Please email <a href="mailto:milesashleyk@gmail.com">milesashleyk@gmail.com</a> directly.';
+
+  if (new URLSearchParams(window.location.search).get('sent') === '1') ok.hidden = false;
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ok.hidden = true;
+    var name = el('f-name').value.trim(), email = el('f-email').value.trim(), msg = el('f-msg').value.trim();
+    var missing = [];
+    if (!name) missing.push('your name');
+    if (!email || !el('f-email').checkValidity()) missing.push('a valid email address');
+    if (!msg) missing.push('a message');
+    if (missing.length) {
+      var list = missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0];
+      err.textContent = 'Please provide ' + list + '.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    if (el('f-hp').value) return;   // filled in only by bots
+
+    var kind = el('f-kind').value;
+    var data = {
+      name: name,
+      email: email,
+      _replyto: email,
+      inquiry_type: kind,
+      message: msg,
+      timeline: el('f-when').value.trim(),
+      _subject: kind + ' inquiry via ashleykmiles.com',
+      _template: 'table'
+    };
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || String(res.j.success) !== 'true') throw new Error((res.j && res.j.message) || 'not sent');
+        f.reset();
+        ok.hidden = false;
+      })
+      .catch(function (e) { console.error('Inquiry not sent:', e); err.innerHTML = FALLBACK; err.hidden = false; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send inquiry →'; });
+  });
+})();
 </script>
 </body>
 </html>

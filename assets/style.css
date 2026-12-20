@@ -262,6 +262,10 @@ button.btn{cursor:pointer; font-family:inherit}
 .form-note a{color:var(--teal-d); font-weight:600; text-decoration:none}
 .form-note a:hover{text-decoration:underline}
 .form-error{font-size:14px; font-weight:600; color:#B42318}
+.form-ok{font-size:14px; font-weight:600; color:var(--teal-d)}
+.form-error a{color:inherit}
+.inquiry .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.inquiry button.btn:disabled{opacity:.7; cursor:wait}
 :root[data-theme="dark"] .form-error{color:#FDA29B}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .form-error{color:#FDA29B} }
 
