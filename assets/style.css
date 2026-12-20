@@ -237,6 +237,7 @@ a.card:active{transform:translateY(0)}
 }
 .story-label{margin-top:34px}
 .artwork-text .meta{font-size:13px; color:var(--mut); margin-top:4px}
+.artwork-text .meta + .meta-sub{margin-top:2px}
 .artwork-text .meta + p{margin-top:14px}
 .artwork-text p + p{margin-top:12px}
 
